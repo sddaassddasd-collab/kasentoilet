@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>廁所維修中｜Toilet Under Maintenance</title>
+<style>
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;
+    background:#0f172a;
+    color:#e2e8f0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  img{
+    max-width:500px;
+    border-radius:12px;
+    margin-bottom:1rem;
+  }
+  .text{
+    font-size:1.2rem;
+    margin-bottom:1.5rem;
+  }
+  .btn{
+    padding:.9rem 1.2rem;
+    border:0;
+    border-radius:12px;
+    background:#22c55e;
+    color:#0b1220;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .hint{
+    opacity:.8;
+    margin-top:1rem;
+    font-size:.9rem;
+  }
+</style>
+</head>
+<body>
+
+  <img src="toilet.jpg" alt="Toilet under maintenance">
+  <div class="text">正在維修<br>Under Maintenance</div>
+
+  <!-- 1) 基本版：無 JS 時也能以整頁開啟 -->
+  <a id="fallbackLink" class="btn" href="https://ths.li/fXNC6UA" target="_top" rel="noopener">
+    去涼亭！（Head to the pavilion!）
+  </a>
+
+
+  <script>
+    (function () {
+      const targetURL = "https://ths.li/fXNC6UA"; // 目標網址
+
+      function replaceTop(url) {
+        try {
+          // 覆寫歷史（使用者無法按返回回到被嵌入頁面）
+          window.top.location.replace(url);
+        } catch (err) {
+          console.warn("Top navigation blocked:", err);
+          alert("這個頁面被上層以 sandbox 限制，無法取代整頁。請 A 網站加入 iframe 設定：allow-top-navigation-by-user-activation。");
+          document.getElementById('fallbackLink').click();
+        }
+      }
+
+      const link = document.getElementById('fallbackLink');
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        replaceTop(targetURL);
+      });
+    })();
+  </script>
+
+</body>
+</html>
